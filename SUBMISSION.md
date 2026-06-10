@@ -18,10 +18,10 @@ Mochi Meter is a browser prototype of a kawaii virtual pet whose mood and health
 
 ## Links For Judges
 
-- Live demo: [add after publish]
-- Repo: [add after publish]
-- Screenshot 1: [add after publish]
-- Screenshot 2: [add after publish]
+- Live demo: https://terimarcelo.github.io/mochi-meter-codex-hackathon/
+- Repo: https://github.com/terimarcelo/mochi-meter-codex-hackathon
+- Screenshot 1: https://raw.githubusercontent.com/terimarcelo/mochi-meter-codex-hackathon/main/assets/mochi-meter-balanced.png
+- Screenshot 2: https://raw.githubusercontent.com/terimarcelo/mochi-meter-codex-hackathon/main/assets/mochi-meter-night-owl.png
 
 ## How Did You Use Codex?
 

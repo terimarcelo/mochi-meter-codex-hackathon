@@ -10,6 +10,11 @@ For the hackathon MVP, the pet reacts to:
 
 The pet is intentionally gentle. If Mochi looks sick or droopy, the app frames that as a cue to inspect patterns rather than a shame mechanic.
 
+## Live Links
+
+- Demo: https://terimarcelo.github.io/mochi-meter-codex-hackathon/
+- Repo: https://github.com/terimarcelo/mochi-meter-codex-hackathon
+
 ## Preview
 
 Happy day state:
