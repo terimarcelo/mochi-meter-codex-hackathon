@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mochi Meter</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="backdrop backdrop-one"></div>
+    <div class="backdrop backdrop-two"></div>
+
+    <div class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Hackathon browser prototype</p>
+          <h1>Mochi Meter</h1>
+        </div>
+        <div class="demo-pill">Demo mode: mock Apple Health inputs</div>
+      </header>
+
+      <section class="hero">
+        <div class="hero-copy panel panel-soft">
+          <p class="eyebrow">A virtual pet for health reflection</p>
+          <h2>Your pet mirrors your recovery, movement, and daily energy.</h2>
+          <p>
+            When Mochi looks droopy, the goal is not guilt. It is a soft cue to
+            notice your patterns and check in with yourself.
+          </p>
+        </div>
+
+        <div class="hero-note panel panel-soft">
+          <p class="eyebrow">Signals in this demo</p>
+          <ul class="signal-list">
+            <li>Steps feed Mochi's energy.</li>
+            <li>REM sleep lifts Mochi's mood.</li>
+            <li>Active minutes boost Mochi's stamina.</li>
+          </ul>
+        </div>
+      </section>
+
+      <main class="dashboard">
+        <section class="panel pet-panel">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">Pet state</p>
+              <h3>Mochi today</h3>
+            </div>
+            <span class="state-pill" id="stateTag">Thriving</span>
+          </div>
+
+          <div class="pet-stage" id="petStage" data-state="thriving">
+            <div class="orbital orbital-a"></div>
+            <div class="orbital orbital-b"></div>
+            <div class="orbital orbital-c"></div>
+            <div class="pet-shadow"></div>
+
+            <div class="pet-wrap" id="pet">
+              <div class="pet-aura"></div>
+              <div class="pet-body">
+                <div class="pet-ear pet-ear-left"></div>
+                <div class="pet-ear pet-ear-right"></div>
+
+                <div class="pet-face">
+                  <span class="eye eye-left"></span>
+                  <span class="eye eye-right"></span>
+                  <span class="mouth"></span>
+                  <span class="blush blush-left"></span>
+                  <span class="blush blush-right"></span>
+                </div>
+
+                <div class="pet-foot pet-foot-left"></div>
+                <div class="pet-foot pet-foot-right"></div>
+
+                <div class="pet-spark pet-spark-a"></div>
+                <div class="pet-spark pet-spark-b"></div>
+                <div class="pet-sweat"></div>
+              </div>
+            </div>
+
+            <div class="thought-bubble" id="petThought">
+              Mochi feels bouncy and bright today.
+            </div>
+          </div>
+
+          <div class="score-strip">
+            <div class="score-ring" id="scoreRing" style="--score: 82%; --ring-color: #80d1a6;">
+              <div class="score-ring-inner">
+                <span class="score-label">Health</span>
+                <strong id="scoreValue">82</strong>
+              </div>
+            </div>
+
+            <div class="score-copy">
+              <h4 id="diaryTitle">Sunbeam energy</h4>
+              <p id="diaryLine">
+                Movement and sleep are lining up in a way that keeps Mochi
+                cheerful.
+              </p>
+              <button class="primary-button" id="saveSnapshot" type="button">
+                Save day snapshot
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel control-panel">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">Demo controls</p>
+              <h3>Mock health inputs</h3>
+            </div>
+          </div>
+
+          <div class="preset-row" aria-label="Demo presets">
+            <button class="preset-button is-active" data-preset="balanced" type="button">
+              Balanced day
+            </button>
+            <button class="preset-button" data-preset="desk" type="button">
+              Desk day
+            </button>
+            <button class="preset-button" data-preset="night" type="button">
+              Night owl
+            </button>
+            <button class="preset-button" data-preset="reset" type="button">
+              Reset day
+            </button>
+          </div>
+
+          <div class="metric-stack">
+            <label class="metric-control" for="stepsInput">
+              <span class="metric-label-row">
+                <span class="metric-name">Steps</span>
+                <span class="metric-live-value" id="stepsLiveValue">8,600</span>
+              </span>
+              <input
+                id="stepsInput"
+                class="metric-range"
+                type="range"
+                min="0"
+                max="20000"
+                step="100"
+                value="8600"
+              />
+            </label>
+
+            <label class="metric-control" for="remInput">
+              <span class="metric-label-row">
+                <span class="metric-name">REM sleep</span>
+                <span class="metric-live-value" id="remLiveValue">1.9 h</span>
+              </span>
+              <input
+                id="remInput"
+                class="metric-range"
+                type="range"
+                min="0"
+                max="3.5"
+                step="0.1"
+                value="1.9"
+              />
+            </label>
+
+            <label class="metric-control" for="activeInput">
+              <span class="metric-label-row">
+                <span class="metric-name">Active minutes</span>
+                <span class="metric-live-value" id="activeLiveValue">34 min</span>
+              </span>
+              <input
+                id="activeInput"
+                class="metric-range"
+                type="range"
+                min="0"
+                max="120"
+                step="1"
+                value="34"
+              />
+            </label>
+          </div>
+
+          <div class="insight-box">
+            <p class="eyebrow">Gentle nudge</p>
+            <p id="gentlePrompt">
+              Mochi is in good shape. Keep the sleep and movement balance going.
+            </p>
+          </div>
+
+          <div class="kit-map">
+            <p class="eyebrow">Later iPhone hookup</p>
+            <ul class="signal-list">
+              <li>Step Count</li>
+              <li>Sleep Analysis filtered to REM</li>
+              <li>Apple Exercise Time</li>
+            </ul>
+          </div>
+        </section>
+      </main>
+
+      <section class="lower-grid">
+        <section class="panel metrics-panel">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">Daily signals</p>
+              <h3>What is shaping Mochi right now</h3>
+            </div>
+          </div>
+
+          <div class="metric-grid">
+            <article class="metric-card" data-metric="steps">
+              <div class="metric-card-head">
+                <div>
+                  <p class="eyebrow">Movement</p>
+                  <h4>Steps</h4>
+                </div>
+                <span class="metric-score" id="stepsScore">86%</span>
+              </div>
+              <p class="metric-caption" id="stepsCaption">
+                Mochi has enough energy for a little adventure.
+              </p>
+              <div class="meter">
+                <div class="meter-fill" id="stepsFill"></div>
+              </div>
+              <p class="metric-meta">
+                <span id="stepsValue">8,600</span> of 10,000 step goal
+              </p>
+            </article>
+
+            <article class="metric-card" data-metric="rem">
+              <div class="metric-card-head">
+                <div>
+                  <p class="eyebrow">Recovery</p>
+                  <h4>REM sleep</h4>
+                </div>
+                <span class="metric-score" id="remScore">95%</span>
+              </div>
+              <p class="metric-caption" id="remCaption">
+                Sleep is giving Mochi a soft, steady mood.
+              </p>
+              <div class="meter">
+                <div class="meter-fill" id="remFill"></div>
+              </div>
+              <p class="metric-meta">
+                <span id="remValue">1.9 h</span> of 2.0 h target
+              </p>
+            </article>
+
+            <article class="metric-card" data-metric="active">
+              <div class="metric-card-head">
+                <div>
+                  <p class="eyebrow">Stamina</p>
+                  <h4>Active minutes</h4>
+                </div>
+                <span class="metric-score" id="activeScore">85%</span>
+              </div>
+              <p class="metric-caption" id="activeCaption">
+                Mochi feels ready to play and explore.
+              </p>
+              <div class="meter">
+                <div class="meter-fill" id="activeFill"></div>
+              </div>
+              <p class="metric-meta">
+                <span id="activeValue">34 min</span> of 40 min target
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <section class="panel history-panel">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">Tiny story</p>
+              <h3>Snapshot history</h3>
+            </div>
+          </div>
+
+          <div class="history-empty" id="historyEmpty">
+            No snapshots yet. Save a day to build a tiny wellness story for
+            your demo.
+          </div>
+          <div class="history-list" id="historyList"></div>
+        </section>
+      </section>
+
+      <footer class="footer-note">
+        Demo note: this prototype is designed for self-reflection and gentle
+        pattern awareness. It is not a medical diagnosis tool.
+      </footer>
+    </div>
+  </body>
+</html>
